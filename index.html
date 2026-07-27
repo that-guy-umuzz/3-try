@@ -3,1055 +3,846 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaFlow — Ship smarter, faster</title>
-  <meta name="description" content="A modern startup landing page demo for a fictional product called NovaFlow." />
+  <title>Baldy the Barber — Classic Cuts, Fades &amp; Straight Razor Shaves</title>
+  <meta name="description" content="Baldy the Barber — an old-school barbershop for sharp fades, beard sculpting and hot towel straight razor shaves. Walk in or book your chair today." />
+  <meta name="theme-color" content="#121417" />
+
+  <meta property="og:title" content="Baldy the Barber" />
+  <meta property="og:description" content="Classic cuts, sharp fades and hot towel straight razor shaves." />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Pinyon+Script&family=Oswald:wght@400;500;600&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #07111f;
-      --bg-soft: #0d1b2d;
-      --panel: rgba(15, 27, 46, 0.72);
-      --panel-strong: rgba(17, 31, 52, 0.95);
-      --text: #ebf2ff;
-      --muted: #9fb1cc;
-      --line: rgba(255,255,255,0.08);
-      --brand: #7c9cff;
-      --brand-2: #57e6ff;
-      --success: #76f2b4;
-      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-      --radius: 22px;
-      --max: 1160px;
+      /* Palette lifted straight from the logo */
+      --ink:        #121417;   /* badge black            */
+      --ink-2:      #191c20;   /* raised panel           */
+      --ink-3:      #22262b;   /* card / border fill     */
+      --gold:       #E0B872;   /* lettering gold         */
+      --gold-deep:  #B8873B;   /* lettering shadow gold  */
+      --gold-light: #F3DCAE;   /* highlight              */
+      --red:        #B4232C;   /* pole red / razor scale */
+      --red-deep:   #7E161D;
+      --blue:       #1F3E7C;   /* pole blue              */
+      --silver:     #C9CED4;   /* filigree / chrome      */
+      --cream:      #F5EFE3;   /* pole white             */
+      --muted:      #9AA1A9;
+      --line:       rgba(224, 184, 114, 0.22);
+      --shadow:     0 26px 70px rgba(0,0,0,0.55);
+      --radius:     6px;
+      --max:        1160px;
+
+      --display: "Yeseva One", Georgia, serif;
+      --script:  "Pinyon Script", cursive;
+      --ui:      "Oswald", "Barlow", sans-serif;
+      --body:    "Barlow", ui-sans-serif, system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(124,156,255,0.20), transparent 32%),
-        radial-gradient(circle at 85% 20%, rgba(87,230,255,0.18), transparent 24%),
-        linear-gradient(180deg, #08111f 0%, #060d17 100%);
-      min-height: 100vh;
-      line-height: 1.5;
+      font-family: var(--body);
+      color: var(--cream);
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(circle at 12% -5%, rgba(224,184,114,0.10), transparent 42%),
+        radial-gradient(circle at 92% 8%, rgba(31,62,124,0.16), transparent 38%),
+        radial-gradient(circle at 50% 120%, rgba(180,35,44,0.12), transparent 45%);
+      background-attachment: fixed;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
 
-    .container {
-      width: min(calc(100% - 2rem), var(--max));
-      margin: 0 auto;
-    }
+    .container { width: min(calc(100% - 2.2rem), var(--max)); margin: 0 auto; }
 
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(16px);
-      background: rgba(7, 17, 31, 0.65);
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; margin: 0; }
+    h1 { font-size: clamp(2.6rem, 7vw, 4.7rem); }
+    h2 { font-size: clamp(2rem, 4.4vw, 3rem); }
+    h3 { font-size: 1.25rem; }
 
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 0;
-      gap: 1rem;
-    }
+    .script { font-family: var(--script); color: var(--gold); font-size: 1.35em; line-height: 1; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      box-shadow: 0 10px 28px rgba(87, 230, 255, 0.25);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .brand-mark::before,
-    .brand-mark::after {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border: 2px solid rgba(255,255,255,0.9);
-      border-radius: 10px;
-      transform: rotate(45deg);
-    }
-
-    .brand-mark::after {
-      inset: 13px;
-      opacity: 0.45;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-      color: var(--muted);
-      font-size: 0.97rem;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--text);
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      padding: 0.9rem 1.15rem;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      font-weight: 600;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .button:hover { transform: translateY(-1px); }
-
-    .button.primary {
-      color: #04101f;
-      background: linear-gradient(135deg, #dff6ff, #8ceaff 55%, #88a7ff);
-      box-shadow: 0 10px 30px rgba(124,156,255,0.24);
-    }
-
-    .button.secondary {
-      color: var(--text);
-      border-color: rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.03);
-    }
-
-    .hero {
-      padding: 4.8rem 0 3rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.45rem 0.8rem;
-      border-radius: 999px;
-      background: rgba(118,242,180,0.10);
-      border: 1px solid rgba(118,242,180,0.22);
-      color: #b9ffd9;
-      font-size: 0.92rem;
-      margin-bottom: 1rem;
-    }
-
-    .eyebrow-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 14px var(--success);
-    }
-
-    h1 {
-      margin: 0 0 1rem;
-      font-size: clamp(2.6rem, 5vw, 4.8rem);
-      line-height: 0.98;
-      letter-spacing: -0.05em;
-    }
-
-    .gradient-text {
-      background: linear-gradient(135deg, #ffffff 5%, #7fe1ff 45%, #8ea8ff 95%);
+    .gold-text {
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 42%, var(--gold-deep) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      text-shadow: 0 2px 0 rgba(0,0,0,0.35);
     }
 
-    .hero-copy p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.08rem;
-      max-width: 48rem;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      margin: 1.6rem 0 1.2rem;
-    }
-
-    .proof-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem 1.4rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 1.2rem;
-    }
-
-    .proof-row strong { color: var(--text); }
-
-    .hero-card {
-      position: relative;
-      border-radius: 28px;
-      background: linear-gradient(180deg, rgba(20,36,61,0.94), rgba(10,18,30,0.98));
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 1rem;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: auto -20% 75% 35%;
-      height: 220px;
-      background: radial-gradient(circle, rgba(87,230,255,0.22), transparent 65%);
-      pointer-events: none;
-    }
-
-    .window-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.4rem 0.2rem 0.9rem;
-    }
-
-    .window-bar span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.2);
-    }
-
-    .dashboard {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .metric-row,
-    .mini-panels,
-    .timeline {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .metric-row { grid-template-columns: repeat(3, 1fr); }
-    .mini-panels { grid-template-columns: 1.2fr 0.8fr; }
-    .timeline { grid-template-columns: 1fr; }
-
-    .card {
-      border-radius: 20px;
-      padding: 1rem;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .stat {
-      font-size: 1.55rem;
-      font-weight: 700;
-      margin-bottom: 0.2rem;
-    }
-
-    .label,
-    .tiny {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .sparkline,
-    .bars {
-      margin-top: 0.8rem;
-      border-radius: 14px;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      border: 1px solid rgba(255,255,255,0.05);
-      padding: 0.8rem;
-    }
-
-    .section {
-      padding: 2.6rem 0;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 1rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .section-header h2 {
-      margin: 0;
-      font-size: clamp(1.8rem, 3vw, 2.8rem);
-      letter-spacing: -0.03em;
-    }
-
-    .section-header p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 42rem;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-
-    .feature-card {
-      padding: 1.3rem;
-      border-radius: var(--radius);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-    }
-
-    .icon {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, rgba(124,156,255,0.22), rgba(87,230,255,0.22));
-      border: 1px solid rgba(255,255,255,0.08);
-      font-size: 1.2rem;
-    }
-
-    .feature-card h3,
-    .testimonial h3,
-    .pricing-card h3 { margin: 0 0 0.55rem; }
-    .feature-card p,
-    .testimonial p,
-    .pricing-card p { margin: 0; color: var(--muted); }
-
-    .showcase {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      align-items: stretch;
-    }
-
-    .showcase-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 1.4rem;
-      box-shadow: var(--shadow);
-    }
-
-    .check-list {
-      display: grid;
-      gap: 0.8rem;
-      margin-top: 1.2rem;
-    }
-
-    .check-item {
-      display: flex;
-      gap: 0.7rem;
-      align-items: start;
-      color: var(--muted);
-    }
-
-    .check-item strong { color: var(--text); }
-
-    .check {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      color: #04101f;
-      background: linear-gradient(135deg, #99ffe0, #5ff0ff);
-      font-size: 0.82rem;
-      margin-top: 0.05rem;
-    }
-
-    .chart-wrap {
-      margin-top: 1rem;
-      padding: 1rem;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .logo-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.8rem;
-      margin-top: 1rem;
-    }
-
-    .logo-pill {
-      display: grid;
-      place-items: center;
-      height: 64px;
-      border-radius: 18px;
-      color: #d7e5ff;
-      letter-spacing: 0.12em;
-      font-size: 0.8rem;
+    .eyebrow {
+      font-family: var(--ui);
       text-transform: uppercase;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .testimonial-grid,
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-
-    .testimonial,
-    .pricing-card,
-    .cta-panel {
-      border-radius: 24px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-    }
-
-    .testimonial,
-    .pricing-card { padding: 1.3rem; }
-
-    .quote {
-      font-size: 1.05rem;
-      color: #dfe9ff;
-      margin-bottom: 1.2rem;
-    }
-
-    .author {
+      letter-spacing: 0.34em;
+      font-size: 0.72rem;
+      color: var(--gold);
+      margin: 0 0 0.9rem;
       display: flex;
       align-items: center;
       gap: 0.8rem;
-      margin-top: 1rem;
     }
-
-    .avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #9ab2ff, #84f2ff);
-      color: #05101e;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-    }
-
-    .pricing-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      padding: 0.5rem 0.7rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255,255,255,0.03);
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .switch {
-      position: relative;
-      width: 54px;
-      height: 30px;
-      border-radius: 999px;
-      border: 0;
-      background: linear-gradient(135deg, rgba(124,156,255,0.7), rgba(87,230,255,0.7));
-      cursor: pointer;
-    }
-
-    .switch::after {
+    .eyebrow::before {
       content: "";
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: white;
-      top: 4px;
-      left: 4px;
-      transition: transform 0.2s ease;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      width: 34px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .eyebrow.center { justify-content: center; }
+    .eyebrow.center::after {
+      content: "";
+      width: 34px; height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
     }
 
-    .switch.on::after { transform: translateX(24px); }
+    /* ---------- Barber pole stripe ---------- */
+    .pole-stripe {
+      height: 8px;
+      background: repeating-linear-gradient(
+        115deg,
+        var(--red)   0 16px,
+        var(--cream) 16px 32px,
+        var(--blue)  32px 48px,
+        var(--cream) 48px 64px
+      );
+      background-size: 128px 100%;
+      animation: pole 3.2s linear infinite;
+      border-top: 1px solid rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(0,0,0,0.4);
+    }
+    @keyframes pole { to { background-position: -128px 0; } }
+    @media (prefers-reduced-motion: reduce) { .pole-stripe { animation: none; } }
 
-    .pricing-card.highlight {
-      position: relative;
-      background: linear-gradient(180deg, rgba(124,156,255,0.16), rgba(15,27,46,0.9));
-      border-color: rgba(135,198,255,0.24);
-      transform: translateY(-4px);
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(18, 20, 23, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 0.7rem 0;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand img { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6)); }
+    .brand-name {
+      font-family: var(--display);
+      font-size: 1.12rem;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+    }
+    .brand-name small {
+      display: block;
+      font-family: var(--ui);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.35rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(87,230,255,0.14);
-      color: #bbf8ff;
+    .nav-links { display: flex; align-items: center; gap: 1.7rem; }
+    .nav-links a {
+      font-family: var(--ui);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
       font-size: 0.8rem;
-      margin-bottom: 0.8rem;
+      color: var(--cream);
+      position: relative;
+      padding: 0.2rem 0;
+      transition: color .2s;
     }
-
-    .price {
-      display: flex;
-      align-items: end;
-      gap: 0.3rem;
-      margin: 1rem 0;
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: -2px;
+      width: 0; height: 2px; background: var(--gold); transition: width .25s ease;
     }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
 
-    .price .value {
-      font-size: 2.6rem;
-      line-height: 1;
-      font-weight: 800;
-      letter-spacing: -0.04em;
+    .nav-actions { display: flex; align-items: center; gap: 0.7rem; }
+
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      font-family: var(--ui); text-transform: uppercase; letter-spacing: 0.16em;
+      font-size: 0.78rem; font-weight: 500;
+      padding: 0.85rem 1.5rem;
+      border-radius: 3px; border: 1px solid transparent;
+      cursor: pointer; transition: transform .18s ease, box-shadow .2s ease, background .2s, color .2s;
+      white-space: nowrap;
     }
-
-    .price .unit {
-      color: var(--muted);
-      margin-bottom: 0.25rem;
+    .button:hover { transform: translateY(-2px); }
+    .button.primary {
+      background: linear-gradient(180deg, var(--gold-light), var(--gold) 45%, var(--gold-deep));
+      color: #1a1206;
+      box-shadow: 0 10px 26px rgba(224,184,114,0.24);
+      font-weight: 600;
     }
-
-    .pricing-list {
-      display: grid;
-      gap: 0.75rem;
-      margin: 1rem 0 1.2rem;
-      color: var(--muted);
-    }
-
-    .cta-panel {
-      padding: 1.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.2rem;
-      background:
-        radial-gradient(circle at 10% 20%, rgba(124,156,255,0.16), transparent 35%),
-        radial-gradient(circle at 85% 30%, rgba(87,230,255,0.14), transparent 30%),
-        var(--panel-strong);
-    }
-
-    .cta-panel h2 {
-      margin: 0 0 0.5rem;
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      letter-spacing: -0.03em;
-    }
-
-    .cta-panel p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 40rem;
-    }
-
-    .site-footer {
-      padding: 1.8rem 0 2.6rem;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding-top: 1.2rem;
+    .button.primary:hover { box-shadow: 0 16px 34px rgba(224,184,114,0.34); }
+    .button.ghost { border-color: var(--line); color: var(--cream); background: rgba(255,255,255,0.02); }
+    .button.ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .button.red {
+      background: linear-gradient(180deg, var(--red), var(--red-deep));
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(180,35,44,0.3);
     }
 
     .menu-button {
-      display: none;
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.10);
-      background: rgba(255,255,255,0.03);
-      color: var(--text);
-      font-size: 1.1rem;
+      display: none; background: none; border: 1px solid var(--line);
+      border-radius: 3px; color: var(--gold); padding: 0.55rem 0.7rem; cursor: pointer;
+    }
+    .menu-button span { display: block; width: 20px; height: 2px; background: currentColor; margin: 4px 0; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; padding: clamp(3rem, 7vw, 6rem) 0 clamp(3.5rem, 8vw, 6.5rem); overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 78% 42%, rgba(224,184,114,0.13), transparent 55%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(2rem, 5vw, 4rem); align-items: center;
+    }
+    .hero p.lead { font-size: 1.12rem; color: #cfd4da; max-width: 46ch; margin: 1.4rem 0 0; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 1.8rem; margin-top: 2.6rem;
+      padding-top: 1.8rem; border-top: 1px solid var(--line);
+    }
+    .hero-meta div strong {
+      display: block; font-family: var(--display); font-size: 1.7rem; color: var(--gold);
+    }
+    .hero-meta div span {
+      font-family: var(--ui); font-size: 0.68rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--muted);
     }
 
-    .muted-link { color: var(--muted); }
-    .muted-link:hover { color: var(--text); }
+    .hero-logo { position: relative; display: grid; place-items: center; }
+    .hero-logo::before {
+      content: ""; position: absolute; width: 86%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, rgba(224,184,114,0.20), transparent 65%);
+      filter: blur(12px);
+    }
+    .hero-logo img {
+      position: relative; width: min(100%, 470px);
+      filter: drop-shadow(0 30px 55px rgba(0,0,0,0.65));
+      animation: float 7s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @media (prefers-reduced-motion: reduce) { .hero-logo img { animation: none; } }
 
-    @media (max-width: 980px) {
-      .hero-grid,
-      .showcase,
-      .feature-grid,
-      .testimonial-grid,
-      .pricing-grid,
-      .metric-row,
-      .mini-panels,
-      .cta-panel {
-        grid-template-columns: 1fr;
-      }
+    /* ---------- Sections ---------- */
+    .section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+    .section.alt { background: rgba(0,0,0,0.28); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { max-width: 620px; margin-bottom: 3rem; }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .section-head p { color: var(--muted); margin: 1rem 0 0; }
 
-      .hero {
-        padding-top: 3.2rem;
-      }
+    /* ---------- Marquee ---------- */
+    .marquee {
+      overflow: hidden; border-block: 1px solid var(--line);
+      background: rgba(0,0,0,0.35); padding: 0.9rem 0;
+    }
+    .marquee-track {
+      display: flex; gap: 3rem; width: max-content;
+      animation: scroll 28s linear infinite;
+      font-family: var(--ui); text-transform: uppercase; letter-spacing: 0.28em;
+      font-size: 0.78rem; color: var(--gold);
+    }
+    .marquee-track span { display: flex; align-items: center; gap: 3rem; }
+    .marquee-track span::after { content: "✦"; color: var(--red); letter-spacing: 0; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
 
-      .cta-panel {
-        align-items: start;
-      }
-
-      .logo-row {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    /* ---------- Services ---------- */
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.2rem; }
+    .service {
+      position: relative; padding: 1.7rem;
+      background: linear-gradient(180deg, var(--ink-3), var(--ink-2));
+      border: 1px solid var(--line); border-radius: var(--radius);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+      overflow: hidden;
+    }
+    .service::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, var(--red), var(--cream), var(--blue));
+      opacity: 0.75;
+    }
+    .service:hover { transform: translateY(-6px); border-color: rgba(224,184,114,0.5); box-shadow: var(--shadow); }
+    .service-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .service h3 { color: var(--cream); }
+    .price {
+      font-family: var(--display); font-size: 1.5rem; color: var(--gold); white-space: nowrap;
+    }
+    .service p { color: var(--muted); margin: 0.7rem 0 0; font-size: 0.95rem; }
+    .service .dur {
+      font-family: var(--ui); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--silver); opacity: 0.65; margin-top: 1rem; display: block;
+    }
+    .service.featured { border-color: rgba(224,184,114,0.55); }
+    .tag {
+      position: absolute; top: 0; right: 0;
+      background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+      color: #1a1206; font-family: var(--ui); font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase; padding: 0.28rem 0.7rem;
+      border-bottom-left-radius: var(--radius);
     }
 
-    @media (max-width: 760px) {
-      .nav-links,
-      .actions .button.secondary {
-        display: none;
-      }
+    /* ---------- Split / About ---------- */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+    .frame {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .frame img { width: 100%; height: 100%; object-fit: cover; }
+    .frame::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(18,20,23,0.7));
+      pointer-events: none;
+    }
+    .checklist { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; gap: 0.8rem; }
+    .checklist li { display: flex; gap: 0.8rem; align-items: flex-start; color: #cfd4da; }
+    .checklist li::before {
+      content: "✂"; color: var(--gold); font-size: 1rem; line-height: 1.6; flex-shrink: 0;
+    }
 
-      .menu-button {
-        display: inline-grid;
-        place-items: center;
-      }
+    /* ---------- Barbers ---------- */
+    .barbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+    .barber {
+      background: linear-gradient(180deg, var(--ink-3), var(--ink-2));
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 2rem 1.5rem; text-align: center;
+      transition: transform .25s ease, border-color .25s;
+    }
+    .barber:hover { transform: translateY(-6px); border-color: rgba(224,184,114,0.5); }
+    .avatar {
+      width: 78px; height: 78px; margin: 0 auto 1.1rem;
+      border-radius: 50%; display: grid; place-items: center;
+      font-family: var(--display); font-size: 1.6rem; color: #1a1206;
+      background: linear-gradient(150deg, var(--gold-light), var(--gold) 50%, var(--gold-deep));
+      box-shadow: 0 0 0 4px rgba(224,184,114,0.14), 0 12px 28px rgba(0,0,0,0.5);
+    }
+    .barber .role {
+      font-family: var(--ui); text-transform: uppercase; letter-spacing: 0.2em;
+      font-size: 0.68rem; color: var(--gold); margin: 0.4rem 0 0.9rem;
+    }
+    .barber p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 1.2rem; }
+    .chip {
+      font-family: var(--ui); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1px solid var(--line); border-radius: 100px; padding: 0.25rem 0.7rem; color: var(--silver);
+    }
 
-      .site-header.open .nav {
-        align-items: start;
-      }
+    /* ---------- Gallery ---------- */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .gallery .frame { aspect-ratio: 4 / 3; }
+    .gallery .frame img { transition: transform .5s ease; }
+    .gallery .frame:hover img { transform: scale(1.06); }
+    .gallery .frame figcaption {
+      position: absolute; left: 1rem; bottom: 0.9rem; z-index: 2;
+      font-family: var(--ui); text-transform: uppercase; letter-spacing: 0.2em;
+      font-size: 0.7rem; color: var(--gold);
+    }
 
-      .site-header.open .nav-links {
-        display: grid;
-        position: absolute;
-        top: calc(100% + 0.5rem);
-        left: 1rem;
-        right: 1rem;
-        padding: 1rem;
-        border-radius: 20px;
-        background: rgba(8,16,29,0.96);
-        border: 1px solid rgba(255,255,255,0.08);
-        box-shadow: var(--shadow);
-      }
+    /* ---------- Testimonials ---------- */
+    .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+    .quote {
+      background: rgba(0,0,0,0.3); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 1.8rem;
+    }
+    .stars { color: var(--gold); letter-spacing: 0.2em; font-size: 0.9rem; }
+    .quote blockquote { margin: 0.9rem 0 1.3rem; font-style: italic; color: #d8dde3; }
+    .quote .who { font-family: var(--ui); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; color: var(--muted); }
 
-      .actions {
-        margin-left: auto;
-      }
+    /* ---------- Hours / Visit ---------- */
+    .visit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 3.5rem); }
+    .hours { list-style: none; padding: 0; margin: 1.6rem 0 0; }
+    .hours li {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 0.7rem 0; border-bottom: 1px dashed rgba(224,184,114,0.18);
+      font-family: var(--ui); font-size: 0.9rem; letter-spacing: 0.06em;
+    }
+    .hours li span:first-child { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.76rem; color: var(--muted); }
+    .hours li.today { color: var(--gold); }
+    .hours li.today span:first-child { color: var(--gold); }
+    .hours li.closed span:last-child { color: var(--red); }
 
-      .hero-copy p {
-        font-size: 1rem;
-      }
+    .info-card {
+      background: linear-gradient(180deg, var(--ink-3), var(--ink-2));
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem;
+    }
+    .info-row { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .info-row:last-of-type { border-bottom: 0; }
+    .info-row .ico { color: var(--gold); font-size: 1.1rem; }
+    .info-row strong { display: block; font-family: var(--ui); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.68rem; color: var(--muted); font-weight: 500; }
+    .info-row a, .info-row p { margin: 0.15rem 0 0; color: var(--cream); }
+    .info-row a:hover { color: var(--gold); }
 
-      .section {
-        padding: 2.1rem 0;
-      }
+    /* ---------- CTA ---------- */
+    .cta-panel {
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(224,184,114,0.35); border-radius: var(--radius);
+      background:
+        linear-gradient(120deg, rgba(180,35,44,0.14), transparent 45%, rgba(31,62,124,0.16)),
+        linear-gradient(180deg, var(--ink-3), var(--ink-2));
+      padding: clamp(2.2rem, 5vw, 3.4rem);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .cta-panel p { color: var(--muted); max-width: 55ch; margin: 1rem auto 0; }
+    .cta-actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
 
-      .footer-row {
-        flex-direction: column;
-        align-items: start;
+    /* ---------- Footer ---------- */
+    .site-footer { border-top: 1px solid var(--line); background: rgba(0,0,0,0.4); padding: 3rem 0 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+    .footer-grid h4 {
+      font-family: var(--ui); text-transform: uppercase; letter-spacing: 0.22em;
+      font-size: 0.72rem; color: var(--gold); margin: 0 0 1.1rem; font-weight: 500;
+    }
+    .footer-grid a { display: block; color: var(--muted); font-size: 0.92rem; padding: 0.28rem 0; }
+    .footer-grid a:hover { color: var(--gold); }
+    .footer-grid p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    .footer-bottom {
+      margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      font-size: 0.82rem; color: var(--muted);
+    }
+
+    /* ---------- Reveal on scroll ---------- */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 940px) {
+      .hero-grid, .split, .visit, .footer-grid { grid-template-columns: 1fr; }
+      .hero-logo { order: -1; }
+      .hero-logo img { width: min(78%, 340px); }
+      .split .frame { order: -1; }
+    }
+    @media (max-width: 800px) {
+      .menu-button { display: block; }
+      .nav-links {
+        position: absolute; left: 0; right: 0; top: 100%;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--ink-2); border-bottom: 1px solid var(--line);
+        padding: 0 1.1rem; max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s ease;
       }
+      .site-header.open .nav-links { max-height: 400px; padding: 0.6rem 1.1rem 1.2rem; }
+      .nav-links a { padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+      .nav-actions .button.ghost { display: none; }
+      .site-header { position: relative; }
     }
   </style>
 </head>
-<body>
+<body id="top">
+
   <header class="site-header" id="header">
     <div class="container nav">
-      <a href="#top" class="brand" aria-label="NovaFlow home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>NovaFlow</span>
+      <a class="brand" href="#top">
+        <img src="assets/logo.png" alt="Baldy the Barber logo" />
+        <span class="brand-name">Baldy the Barber<small>Est. Old School</small></span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#features">Features</a>
-        <a href="#product">Product</a>
-        <a href="#customers">Customers</a>
-        <a href="#pricing">Pricing</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#about">The Shop</a>
+        <a href="#barbers">Barbers</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit</a>
       </nav>
 
-      <div class="actions">
-        <a href="#pricing" class="button secondary">See pricing</a>
-        <a href="#cta" class="button primary">Start free trial</a>
-        <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+      <div class="nav-actions">
+        <a href="tel:+13025550142" class="button ghost">(302) 555-0142</a>
+        <a href="#book" class="button primary">Book a Chair</a>
+        <button class="menu-button" id="menuButton" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
+  <div class="pole-stripe"></div>
 
-  <main id="top">
+  <main>
+
+    <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            New: AI workflow automations for modern teams
-          </div>
-          <h1>Turn busywork into
-            <span class="gradient-text">momentum.</span>
-          </h1>
-          <p>
-            NovaFlow helps product, ops, and customer teams automate routine work,
-            surface insights instantly, and ship better decisions in half the time.
+        <div>
+          <p class="eyebrow">Cuts · Fades · Straight Razor Shaves</p>
+          <h1>Sharp cuts.<br /><span class="gold-text">Old-school</span><br />craftsmanship.</h1>
+          <p class="lead">
+            No rushed clippers, no guesswork. Just hot towels, honed steel and a fade that
+            still looks right two weeks later. Walk in, sit back, leave sharper than you came.
           </p>
           <div class="hero-cta">
-            <a href="#cta" class="button primary">Book a live demo</a>
-            <a href="#product" class="button secondary">Explore the product</a>
+            <a href="#book" class="button primary">Book Your Chair</a>
+            <a href="#services" class="button ghost">See Services &amp; Prices</a>
           </div>
-          <div class="proof-row">
-            <span><strong>4.9/5</strong> average satisfaction</span>
-            <span><strong>38%</strong> faster delivery</span>
-            <span><strong>120k+</strong> automated actions / day</span>
+          <div class="hero-meta">
+            <div><strong>15+</strong><span>Years Behind the Chair</span></div>
+            <div><strong>4.9★</strong><span>From 380+ Reviews</span></div>
+            <div><strong>7 Days</strong><span>Walk-Ins Welcome</span></div>
           </div>
         </div>
 
-        <div class="hero-card" aria-label="Product dashboard preview">
-          <div class="window-bar">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="dashboard">
-            <div class="metric-row">
-              <div class="card">
-                <div class="stat">92%</div>
-                <div class="label">Tasks auto-routed</div>
-              </div>
-              <div class="card">
-                <div class="stat">+28%</div>
-                <div class="label">Team velocity</div>
-              </div>
-              <div class="card">
-                <div class="stat">11m</div>
-                <div class="label">Saved per ticket</div>
-              </div>
-            </div>
-
-            <div class="mini-panels">
-              <div class="card">
-                <div style="display:flex;justify-content:space-between;gap:1rem;align-items:center;">
-                  <div>
-                    <strong>Weekly performance</strong>
-                    <div class="tiny">Workflows completed vs manual fallback</div>
-                  </div>
-                  <div class="tiny">Last 7 days</div>
-                </div>
-                <div class="sparkline">
-                  <svg viewBox="0 0 360 120" width="100%" height="120" role="img" aria-label="Line graph">
-                    <defs>
-                      <linearGradient id="g1" x1="0" x2="1">
-                        <stop offset="0%" stop-color="#57e6ff" />
-                        <stop offset="100%" stop-color="#8ca3ff" />
-                      </linearGradient>
-                    </defs>
-                    <g opacity="0.18" stroke="#dbe9ff">
-                      <line x1="0" y1="20" x2="360" y2="20" />
-                      <line x1="0" y1="60" x2="360" y2="60" />
-                      <line x1="0" y1="100" x2="360" y2="100" />
-                    </g>
-                    <path d="M0 94 C35 85, 45 80, 70 76 S122 58, 150 60 S200 36, 230 42 S290 16, 360 22" fill="none" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" />
-                    <path d="M0 101 C35 94, 50 92, 78 88 S130 84, 160 82 S212 80, 240 78 S304 72, 360 68" fill="none" stroke="#8cbaff55" stroke-width="3" stroke-linecap="round" />
-                  </svg>
-                </div>
-              </div>
-
-              <div class="card">
-                <strong>AI suggestions</strong>
-                <div class="tiny">Recommended actions today</div>
-                <div class="bars">
-                  <svg viewBox="0 0 180 120" width="100%" height="120" role="img" aria-label="Bar chart">
-                    <rect x="8" y="72" width="24" height="40" rx="8" fill="#5ddcff" opacity="0.9"/>
-                    <rect x="44" y="54" width="24" height="58" rx="8" fill="#76b0ff" opacity="0.9"/>
-                    <rect x="80" y="26" width="24" height="86" rx="8" fill="#95a3ff" opacity="0.95"/>
-                    <rect x="116" y="42" width="24" height="70" rx="8" fill="#68f1c3" opacity="0.9"/>
-                    <rect x="152" y="18" width="20" height="94" rx="8" fill="#d5f8ff" opacity="0.95"/>
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            <div class="timeline">
-              <div class="card" style="display:grid;gap:0.9rem;">
-                <div style="display:flex;justify-content:space-between;gap:1rem;align-items:center;">
-                  <strong>Recent automations</strong>
-                  <span class="tiny">Live</span>
-                </div>
-                <div style="display:grid;gap:0.7rem;">
-                  <div style="display:flex;justify-content:space-between;gap:1rem;padding:0.8rem 0.9rem;border-radius:14px;background:rgba(255,255,255,0.03);">
-                    <span>Customer priority ticket routed</span>
-                    <span class="tiny">12 sec ago</span>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;gap:1rem;padding:0.8rem 0.9rem;border-radius:14px;background:rgba(255,255,255,0.03);">
-                    <span>Release note summary generated</span>
-                    <span class="tiny">3 min ago</span>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;gap:1rem;padding:0.8rem 0.9rem;border-radius:14px;background:rgba(255,255,255,0.03);">
-                    <span>Churn-risk account escalated</span>
-                    <span class="tiny">8 min ago</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="hero-logo">
+          <img src="assets/logo.png" alt="Baldy the Barber — vintage badge logo with straight razor and barber pole" />
         </div>
       </div>
     </section>
 
-    <section class="section" id="features">
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Skin Fades</span><span>Hot Towel Shaves</span><span>Beard Sculpting</span>
+        <span>Line Ups</span><span>Kids Cuts</span><span>Head Shaves</span>
+        <span>Skin Fades</span><span>Hot Towel Shaves</span><span>Beard Sculpting</span>
+        <span>Line Ups</span><span>Kids Cuts</span><span>Head Shaves</span>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Everything your team needs to move faster</h2>
-          </div>
-          <p>
-            This demo landing page is built to feel like a polished startup homepage:
-            clean messaging, feature blocks, social proof, pricing, and a strong CTA.
-          </p>
+        <div class="section-head center reveal">
+          <p class="eyebrow center">The Menu</p>
+          <h2>Services &amp; <span class="gold-text">Pricing</span></h2>
+          <p>Straightforward prices, no upsells. Every service finishes with a hot towel, neck shave and a splash of tonic.</p>
         </div>
 
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="icon">⚡</div>
-            <h3>Instant workflows</h3>
-            <p>Launch AI-assisted automations in minutes with flexible templates for support, operations, and product teams.</p>
+        <div class="services">
+          <article class="service reveal">
+            <div class="service-top"><h3>Classic Cut</h3><span class="price">$35</span></div>
+            <p>Scissor or clipper cut tailored to your head shape, washed, styled and finished clean.</p>
+            <span class="dur">45 min</span>
           </article>
-          <article class="feature-card">
-            <div class="icon">🧠</div>
-            <h3>Smart recommendations</h3>
-            <p>Get actionable next steps from your live data so teams spend less time triaging and more time shipping.</p>
+
+          <article class="service featured reveal">
+            <div class="tag">Most Booked</div>
+            <div class="service-top"><h3>Skin Fade</h3><span class="price">$45</span></div>
+            <p>Bald or taper fade blended seamlessly, razor line-up on the edges, sharp from every angle.</p>
+            <span class="dur">50 min</span>
           </article>
-          <article class="feature-card">
-            <div class="icon">🔒</div>
-            <h3>Enterprise-ready</h3>
-            <p>Role-based access, audit history, approval layers, and reliable controls designed for scaling organizations.</p>
+
+          <article class="service reveal">
+            <div class="service-top"><h3>Straight Razor Shave</h3><span class="price">$40</span></div>
+            <p>The full ritual — hot towels, pre-shave oil, hand-lathered soap and a honed straight razor.</p>
+            <span class="dur">40 min</span>
+          </article>
+
+          <article class="service reveal">
+            <div class="service-top"><h3>Beard Sculpt</h3><span class="price">$28</span></div>
+            <p>Shaped, lined and detailed with the razor, then conditioned with beard oil and balm.</p>
+            <span class="dur">30 min</span>
+          </article>
+
+          <article class="service reveal">
+            <div class="service-top"><h3>Cut &amp; Beard Combo</h3><span class="price">$65</span></div>
+            <p>Full haircut paired with a beard sculpt. The complete reset, top to chin.</p>
+            <span class="dur">75 min</span>
+          </article>
+
+          <article class="service reveal">
+            <div class="service-top"><h3>The Baldy</h3><span class="price">$38</span></div>
+            <p>Full head shave with the straight razor, hot towel finish and a cooling aftershave.</p>
+            <span class="dur">40 min</span>
+          </article>
+
+          <article class="service reveal">
+            <div class="service-top"><h3>Line Up</h3><span class="price">$20</span></div>
+            <p>Crisp edge-up on the hairline and beard. In and out, back to looking fresh.</p>
+            <span class="dur">20 min</span>
+          </article>
+
+          <article class="service reveal">
+            <div class="service-top"><h3>Kids Cut <small style="font-family:var(--body);color:var(--muted);font-size:.75rem;">(12 &amp; under)</small></h3><span class="price">$25</span></div>
+            <p>Patient, no-drama cuts for the little ones — plus a lollipop on the way out.</p>
+            <span class="dur">30 min</span>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="product">
-      <div class="container showcase">
-        <div class="showcase-card">
-          <div class="eyebrow" style="margin-bottom:0.9rem;background:rgba(124,156,255,0.10);border-color:rgba(124,156,255,0.20);color:#dbe3ff;">
-            Product overview
-          </div>
-          <h2 style="margin:0 0 0.7rem;font-size:clamp(1.9rem,3vw,2.6rem);letter-spacing:-0.03em;">One command center for every workflow</h2>
-          <p style="margin:0;color:var(--muted);">
-            Connect incoming requests, summarize context, route tasks, and trigger follow-up actions from a single collaborative workspace.
+    <!-- ABOUT -->
+    <section class="section alt" id="about">
+      <div class="container split">
+        <div class="reveal">
+          <p class="eyebrow">The Shop</p>
+          <h2>A barbershop, <span class="script">not</span> <span class="gold-text">a salon.</span></h2>
+          <p style="color:#cfd4da;margin-top:1.2rem;">
+            Baldy the Barber was built on one idea: a man should be able to walk into a room
+            that smells like bay rum, sit in a real leather chair, and walk out looking like
+            the best version of himself. Chrome, mirrors, hot lather and honest conversation.
           </p>
-          <div class="check-list">
-            <div class="check-item"><span class="check">✓</span><span><strong>Unified inbox:</strong> capture requests from forms, email, and internal tools.</span></div>
-            <div class="check-item"><span class="check">✓</span><span><strong>AI summaries:</strong> reduce noise and surface the important details instantly.</span></div>
-            <div class="check-item"><span class="check">✓</span><span><strong>Human approvals:</strong> keep control over sensitive or high-impact actions.</span></div>
+          <ul class="checklist">
+            <li>Licensed barbers with formal straight-razor training</li>
+            <li>Fresh blades, sanitized tools and a fresh cape for every client</li>
+            <li>Walk-ins welcome — appointments always get priority</li>
+            <li>Free coffee, cold drinks and whatever game is on</li>
+          </ul>
+          <div class="hero-cta">
+            <a href="#book" class="button primary">Reserve a Time</a>
           </div>
         </div>
 
-        <div class="showcase-card">
-          <strong>Growth trend</strong>
-          <div class="tiny">Example visual section for a startup demo</div>
-          <div class="chart-wrap">
-            <svg viewBox="0 0 540 280" width="100%" height="280" role="img" aria-label="Area chart">
-              <defs>
-                <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#67ebff" stop-opacity="0.42"></stop>
-                  <stop offset="100%" stop-color="#67ebff" stop-opacity="0.02"></stop>
-                </linearGradient>
-                <linearGradient id="areaStroke" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#57e6ff"></stop>
-                  <stop offset="100%" stop-color="#8ca3ff"></stop>
-                </linearGradient>
-              </defs>
-              <g stroke="rgba(255,255,255,0.12)">
-                <line x1="40" y1="230" x2="510" y2="230"></line>
-                <line x1="40" y1="180" x2="510" y2="180"></line>
-                <line x1="40" y1="130" x2="510" y2="130"></line>
-                <line x1="40" y1="80" x2="510" y2="80"></line>
-                <line x1="40" y1="30" x2="510" y2="30"></line>
-              </g>
-              <path d="M40 230 C90 220, 120 205, 145 196 S205 168, 235 154 S290 112, 330 108 S410 76, 455 60 S488 36, 510 44 L510 230 Z" fill="url(#areaFill)"></path>
-              <path d="M40 230 C90 220, 120 205, 145 196 S205 168, 235 154 S290 112, 330 108 S410 76, 455 60 S488 36, 510 44" fill="none" stroke="url(#areaStroke)" stroke-width="6" stroke-linecap="round"></path>
-              <g fill="#d7ebff" font-size="13" opacity="0.85">
-                <text x="36" y="252">Jan</text>
-                <text x="112" y="252">Feb</text>
-                <text x="190" y="252">Mar</text>
-                <text x="270" y="252">Apr</text>
-                <text x="350" y="252">May</text>
-                <text x="430" y="252">Jun</text>
-              </g>
-            </svg>
-          </div>
+        <div class="frame reveal">
+          <img src="assets/shop.jpg" alt="Inside Baldy the Barber — vintage chairs, mirrors and warm lighting" loading="lazy" />
         </div>
       </div>
     </section>
 
-    <section class="section" id="customers">
+    <!-- BARBERS -->
+    <section class="section" id="barbers">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Trusted by fast-moving teams</h2>
-          </div>
-          <p>Use this section as social proof in a pitch, demo, or starter template before adding real logos and case studies.</p>
+        <div class="section-head center reveal">
+          <p class="eyebrow center">The Crew</p>
+          <h2>Meet the <span class="gold-text">Barbers</span></h2>
+          <p>Every chair is run by someone who's been doing this long enough to know what your hair will actually do.</p>
         </div>
-        <div class="logo-row">
-          <div class="logo-pill">Northstar</div>
-          <div class="logo-pill">Luma AI</div>
-          <div class="logo-pill">Apex Labs</div>
-          <div class="logo-pill">Vertex</div>
-          <div class="logo-pill">Launchdeck</div>
+
+        <div class="barbers">
+          <article class="barber reveal">
+            <div class="avatar">B</div>
+            <h3>“Baldy” Ray</h3>
+            <div class="role">Owner · Master Barber</div>
+            <p>Fifteen years on the shears. Built the shop around the straight razor and never looked back.</p>
+            <div class="chips"><span class="chip">Straight Razor</span><span class="chip">Scissor Work</span></div>
+          </article>
+
+          <article class="barber reveal">
+            <div class="avatar">M</div>
+            <h3>Marcus</h3>
+            <div class="role">Senior Barber</div>
+            <p>The fade specialist. If you want a blend so clean it disappears, this is your chair.</p>
+            <div class="chips"><span class="chip">Skin Fades</span><span class="chip">Designs</span></div>
+          </article>
+
+          <article class="barber reveal">
+            <div class="avatar">D</div>
+            <h3>Dez</h3>
+            <div class="role">Barber · Beard Specialist</div>
+            <p>Beard architecture, hot lather rituals and the steadiest razor hand in the shop.</p>
+            <div class="chips"><span class="chip">Beards</span><span class="chip">Hot Towel</span></div>
+          </article>
+
+          <article class="barber reveal">
+            <div class="avatar">T</div>
+            <h3>Tony</h3>
+            <div class="role">Barber</div>
+            <p>Classic pomps, side parts and kids cuts. Fast hands, easy chair, great stories.</p>
+            <div class="chips"><span class="chip">Classic Cuts</span><span class="chip">Kids</span></div>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- GALLERY -->
+    <section class="section alt" id="gallery">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow center">The Work</p>
+          <h2>Fresh Out <span class="gold-text">the Chair</span></h2>
+        </div>
+        <div class="gallery">
+          <figure class="frame reveal" style="margin:0;">
+            <img src="assets/gallery-1.jpg" alt="Skin fade in progress" loading="lazy" />
+            <figcaption>Skin Fade</figcaption>
+          </figure>
+          <figure class="frame reveal" style="margin:0;">
+            <img src="assets/gallery-2.jpg" alt="Hot towel straight razor shave" loading="lazy" />
+            <figcaption>Hot Towel Shave</figcaption>
+          </figure>
+          <figure class="frame reveal" style="margin:0;">
+            <img src="assets/gallery-3.jpg" alt="Vintage barber tools laid out" loading="lazy" />
+            <figcaption>The Tools</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
     <section class="section">
-      <div class="container testimonial-grid">
-        <article class="testimonial">
-          <div class="quote">“NovaFlow gave our ops team a shared system instead of a pile of manual handoffs. It felt useful on day one.”</div>
-          <div class="author">
-            <div class="avatar">AM</div>
-            <div>
-              <h3 style="margin:0;font-size:1rem;">Avery Moore</h3>
-              <p>VP Operations, Northstar</p>
-            </div>
-          </div>
-        </article>
-        <article class="testimonial">
-          <div class="quote">“The product sells itself in meetings because the dashboard makes the ROI obvious in under two minutes.”</div>
-          <div class="author">
-            <div class="avatar">JL</div>
-            <div>
-              <h3 style="margin:0;font-size:1rem;">Jordan Lee</h3>
-              <p>Head of Product, Launchdeck</p>
-            </div>
-          </div>
-        </article>
-        <article class="testimonial">
-          <div class="quote">“We cut repetitive support work dramatically while keeping approval checkpoints where they mattered most.”</div>
-          <div class="author">
-            <div class="avatar">SK</div>
-            <div>
-              <h3 style="margin:0;font-size:1rem;">Sam Kim</h3>
-              <p>Director of CX, Apex Labs</p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="pricing">
       <div class="container">
-        <div class="section-header" style="margin-bottom:1rem;">
-          <div>
-            <h2>Simple pricing for a quick demo</h2>
-            <p>There’s a monthly/yearly toggle below to make the page feel interactive. You can swap in real plans later.</p>
-          </div>
-          <div class="pricing-toggle">
-            <span>Monthly</span>
-            <button id="billingToggle" class="switch" aria-label="Toggle yearly pricing"></button>
-            <span>Yearly <span style="color:#baf7d8;">save 20%</span></span>
-          </div>
+        <div class="section-head center reveal">
+          <p class="eyebrow center">Word of Mouth</p>
+          <h2>What the <span class="gold-text">Regulars</span> Say</h2>
         </div>
-
-        <div class="pricing-grid">
-          <article class="pricing-card">
-            <h3>Starter</h3>
-            <p>For small teams exploring workflow automation.</p>
-            <div class="price"><span class="value" data-monthly="19" data-yearly="15">$19</span><span class="unit">/ seat</span></div>
-            <div class="pricing-list">
-              <span>✓ 3 active workflows</span>
-              <span>✓ AI summaries</span>
-              <span>✓ Basic analytics</span>
-            </div>
-            <a href="#cta" class="button secondary" style="width:100%;">Start free</a>
+        <div class="quotes">
+          <article class="quote reveal">
+            <div class="stars">★★★★★</div>
+            <blockquote>“First skin fade I've had that still looked sharp three weeks later. Ray takes his time and it shows.”</blockquote>
+            <div class="who">— Andre W.</div>
           </article>
-
-          <article class="pricing-card highlight">
-            <div class="badge">Most popular</div>
-            <h3>Growth</h3>
-            <p>For scaling teams that want visibility and control.</p>
-            <div class="price"><span class="value" data-monthly="49" data-yearly="39">$49</span><span class="unit">/ seat</span></div>
-            <div class="pricing-list">
-              <span>✓ Unlimited workflows</span>
-              <span>✓ Approval rules</span>
-              <span>✓ Custom dashboards</span>
-            </div>
-            <a href="#cta" class="button primary" style="width:100%;">Book demo</a>
+          <article class="quote reveal">
+            <div class="stars">★★★★★</div>
+            <blockquote>“The straight razor shave is worth every dollar. Hot towels, real lather — I left feeling brand new.”</blockquote>
+            <div class="who">— Curtis M.</div>
           </article>
-
-          <article class="pricing-card">
-            <h3>Enterprise</h3>
-            <p>For advanced governance, integrations, and scale.</p>
-            <div class="price"><span class="value" data-monthly="99" data-yearly="79">$99</span><span class="unit">/ seat</span></div>
-            <div class="pricing-list">
-              <span>✓ SSO and admin controls</span>
-              <span>✓ Audit trails</span>
-              <span>✓ Premium onboarding</span>
-            </div>
-            <a href="#cta" class="button secondary" style="width:100%;">Contact sales</a>
+          <article class="quote reveal">
+            <div class="stars">★★★★★</div>
+            <blockquote>“Been bringing my son here since he was four. They're patient with kids and the cut is always clean.”</blockquote>
+            <div class="who">— James P.</div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="cta">
+    <!-- VISIT -->
+    <section class="section alt" id="visit">
       <div class="container">
-        <div class="cta-panel">
-          <div>
-            <h2>Ready to turn this into your real site?</h2>
-            <p>
-              I can customize this demo with your brand, product copy, colors, screenshots, and calls to action.
-            </p>
+        <div class="section-head reveal">
+          <p class="eyebrow">Find Us</p>
+          <h2>Hours &amp; <span class="gold-text">Location</span></h2>
+        </div>
+
+        <div class="visit">
+          <div class="reveal">
+            <h3 style="color:var(--cream);">Shop Hours</h3>
+            <ul class="hours" id="hoursList">
+              <li data-day="1"><span>Monday</span><span>9:00 AM – 7:00 PM</span></li>
+              <li data-day="2"><span>Tuesday</span><span>9:00 AM – 7:00 PM</span></li>
+              <li data-day="3"><span>Wednesday</span><span>9:00 AM – 7:00 PM</span></li>
+              <li data-day="4"><span>Thursday</span><span>9:00 AM – 8:00 PM</span></li>
+              <li data-day="5"><span>Friday</span><span>8:00 AM – 8:00 PM</span></li>
+              <li data-day="6"><span>Saturday</span><span>8:00 AM – 6:00 PM</span></li>
+              <li data-day="0" class="closed"><span>Sunday</span><span>Closed</span></li>
+            </ul>
           </div>
-          <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
-            <a href="/cdn-cgi/l/email-protection#0169646d6d6e416479606c716d642f626e6c" class="button primary"><span class="__cf_email__" data-cfemail="fd9598919192bd98859c908d9198d39e9290">[email&#160;protected]</span></a>
-            <a href="#top" class="button secondary">Back to top</a>
+
+          <div class="info-card reveal">
+            <div class="info-row">
+              <div class="ico">📍</div>
+              <div>
+                <strong>The Shop</strong>
+                <p>128 Atlantic Avenue<br />Ocean View, DE 19970</p>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="ico">📞</div>
+              <div>
+                <strong>Call or Text</strong>
+                <a href="tel:+13025550142">(302) 555-0142</a>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="ico">✉</div>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:hello@baldythebarber.com">hello@baldythebarber.com</a>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="ico">✂</div>
+              <div>
+                <strong>Walk-Ins</strong>
+                <p>Always welcome — appointments seated first.</p>
+              </div>
+            </div>
+            <div class="hero-cta" style="margin-top:1.6rem;">
+              <a href="https://maps.google.com/?q=128+Atlantic+Avenue+Ocean+View+DE" target="_blank" rel="noopener" class="button ghost">Get Directions</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- BOOK -->
+    <section class="section" id="book">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <p class="eyebrow center">Book Now</p>
+          <h2>Your chair is <span class="gold-text">waiting.</span></h2>
+          <p>Call, text or book online. Same-day appointments open up most mornings — and walk-ins are never turned away.</p>
+          <div class="cta-actions">
+            <a href="tel:+13025550142" class="button primary">Call (302) 555-0142</a>
+            <a href="sms:+13025550142" class="button red">Text for an Appointment</a>
+            <a href="mailto:hello@baldythebarber.com" class="button ghost">Email the Shop</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
+  <div class="pole-stripe"></div>
   <footer class="site-footer">
-    <div class="container footer-row">
-      <div>© 2026 NovaFlow. Demo landing page.</div>
-      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-        <a class="muted-link" href="#features">Features</a>
-        <a class="muted-link" href="#pricing">Pricing</a>
-        <a class="muted-link" href="#cta">Contact</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top" style="margin-bottom:1rem;">
+            <img src="assets/logo.png" alt="Baldy the Barber" />
+            <span class="brand-name">Baldy the Barber<small>Ocean View, DE</small></span>
+          </a>
+          <p>Classic cuts, sharp fades and hot towel straight razor shaves. Seven days a week behind the chair.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#services">Services &amp; Pricing</a>
+          <a href="#about">The Shop</a>
+          <a href="#barbers">Our Barbers</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#visit">Hours &amp; Location</a>
+        </div>
+        <div>
+          <h4>Get in Touch</h4>
+          <a href="tel:+13025550142">(302) 555-0142</a>
+          <a href="mailto:hello@baldythebarber.com">hello@baldythebarber.com</a>
+          <a href="https://maps.google.com/?q=128+Atlantic+Avenue+Ocean+View+DE" target="_blank" rel="noopener">128 Atlantic Ave, Ocean View, DE</a>
+          <a href="#book">Book a Chair</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© <span id="year">2026</span> Baldy the Barber. All rights reserved.</div>
+        <div>Cuts · Fades · Shaves · Beards</div>
       </div>
     </div>
   </footer>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  <script>
+    // Mobile menu
     const header = document.getElementById('header');
     const menuButton = document.getElementById('menuButton');
-    const billingToggle = document.getElementById('billingToggle');
-    const prices = Array.from(document.querySelectorAll('.price .value'));
-
     menuButton?.addEventListener('click', () => {
-      header.classList.toggle('open');
+      const open = header.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.nav-links a').forEach(a =>
+      a.addEventListener('click', () => header.classList.remove('open'))
+    );
+
+    // Highlight today's hours
+    const today = new Date().getDay();
+    document.querySelectorAll('#hoursList li').forEach(li => {
+      if (Number(li.dataset.day) === today) li.classList.add('today');
     });
 
-    document.querySelectorAll('.nav-links a, .actions a').forEach(link => {
-      link.addEventListener('click', () => header.classList.remove('open'));
-    });
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    billingToggle?.addEventListener('click', () => {
-      billingToggle.classList.toggle('on');
-      const yearly = billingToggle.classList.contains('on');
-      prices.forEach(node => {
-        const value = yearly ? node.dataset.yearly : node.dataset.monthly;
-        node.textContent = `$${value}`;
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 70}ms`;
+      io.observe(el);
     });
   </script>
 </body>
